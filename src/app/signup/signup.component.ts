@@ -39,10 +39,13 @@ export class SignupComponent {
   }
 
   onSubmit() {
-    console.log('Form Submitted');
-    console.log('Form Valid?', this.registerForm.valid);
-    console.log('Form Errors:', this.registerForm.errors);
-    console.log('Form Value:', this.registerForm.value);
+
+
+
+
+
+
+
 
     if (this.registerForm.invalid) {
       if (this.registerForm.errors?.['passwordMismatch']) {
@@ -61,11 +64,11 @@ export class SignupComponent {
       password: formValue.password
     };
 
-    console.log('Sending user to service:', newUser);
 
     this.dataService.addUser(newUser).subscribe({
       next: (res) => {
-        console.log('Success response:', res);
+
+
         if (res.success) {
           alert('✅ User registered successfully!');
           this.router.navigate(['/']);
