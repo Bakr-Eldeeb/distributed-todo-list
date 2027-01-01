@@ -7,16 +7,15 @@ import { Observable, of } from 'rxjs';           // ← Added
 export class DataService {
 
   private registeredUsers = [
-    { name: 'Mohammed', email: 'medo14274@gmail.com', password: 'Mohammed@14274' },
-    { name: 'Bakr', email: 'Bakrmahmoud@gmail.com', password: '123' },
-    { name: 'Mahmoud', email: 'mahmoudshabana@gmail.com', password: '1234' }
+    { name: 'Demo User', email: 'demo@example.test', password: 'TodoDemo2027!' },
+    { name: 'Demo Teammate', email: 'teammate@example.test', password: 'TodoDemo2027!' }
   ];
 
   private currentUser: any = null;
 
   constructor() { 
-    if (!localStorage.getItem('allTasks')) {
-      localStorage.setItem('allTasks', JSON.stringify([]));
+    if (!localStorage.getItem('distributed-todo:allTasks')) {
+      localStorage.setItem('distributed-todo:allTasks', JSON.stringify([]));
     }
   }
 
@@ -35,7 +34,6 @@ export class DataService {
       password: user.password
     });
 
-    console.log('✅ New User Added:', user);
     return of({ 
       success: true, 
       message: 'User registered successfully',
@@ -62,13 +60,13 @@ export class DataService {
   }
 
   setCurrentUser(user: any) {
-    this.currentUser = user;
-    localStorage.setItem('currentUser', JSON.stringify(user));
+    this.currentUser = { name: user.name, email: user.email };
+    localStorage.setItem('distributed-todo:currentUser', JSON.stringify(this.currentUser));
   }
 
   getCurrentUser() {
     if (!this.currentUser) {
-      const userStr = localStorage.getItem('currentUser');
+      const userStr = localStorage.getItem('distributed-todo:currentUser');
       if (userStr) {
         this.currentUser = JSON.parse(userStr);
       }
@@ -79,12 +77,12 @@ export class DataService {
   // ====================== TASK METHODS ======================
 
   getAllTasks(): any[] {
-    const tasks = localStorage.getItem('allTasks');
+    const tasks = localStorage.getItem('distributed-todo:allTasks');
     return tasks ? JSON.parse(tasks) : [];
   }
 
   saveAllTasks(tasks: any[]) {
-    localStorage.setItem('allTasks', JSON.stringify(tasks));
+    localStorage.setItem('distributed-todo:allTasks', JSON.stringify(tasks));
   }
 
   getVisibleTasksForUser(email: string): any[] {
